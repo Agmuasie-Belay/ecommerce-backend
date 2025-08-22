@@ -1,0 +1,18 @@
+import { DataTypes } from "sequelize";
+
+export default function (sequelize) {
+  const Cart = sequelize.define("Cart", {
+    product_id:{type: DataTypes.INTEGER},
+    user_id:{allowNull: false,type: DataTypes.INTEGER},
+    quantity: {type: DataTypes.INTEGER, allowNull:false},
+  }, {
+    timestamps: true
+  });
+
+  Cart.associate = (models) => {
+    Cart.belongsTo(models.User, { foreignKey: "user_id" });
+    Cart.belongsTo(models.Product, { foreignKey: "product_id" });
+  };
+
+  return Cart;
+};
