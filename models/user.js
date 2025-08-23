@@ -22,6 +22,7 @@ export default function (sequelize) {
   );
 
   User.associate = (models) => {
+    User.hasMany(models.Product, { foreignKey: "user_id" });
     User.hasMany(models.Address, { foreignKey: "user_id" });
     User.hasMany(models.Order, { foreignKey: "user_id" });
     User.hasMany(models.Cart, { foreignKey: "user_id" });

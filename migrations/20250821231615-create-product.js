@@ -28,7 +28,7 @@ module.exports = {
           key: "id",
         },
         onUpdate: "CASCADE",
-        onDelete: "SET NULL",
+        onDelete: "RESTRICT",
       },
       quantity: {
         type: Sequelize.INTEGER,

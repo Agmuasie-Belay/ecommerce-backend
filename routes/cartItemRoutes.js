@@ -4,7 +4,7 @@ import {fetchCartItems, addToCart, updateCartItem, deleteCartItem} from '../cont
 
 const router = express.Router();
 
-router.get('/', fetchCartItems);
+router.get('/:id', fetchCartItems);
 router.post('/', addToCart);
 router.put('/:id', updateCartItem);
 router.delete('/:id', deleteCartItem);

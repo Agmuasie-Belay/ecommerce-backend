@@ -1,6 +1,6 @@
 import models from "../models/index.js";
 
-const { Product, Category, ProductImages, OrderItem, Cart } = models;
+const { Product, Category, ProductImage, OrderItem, Cart } = models;
 
 export const createProduct = async (req, res) => {
   try {
@@ -40,7 +40,7 @@ export const fetchProducts = async (req, res) => {
     const products = await Product.findAll({
       include: [
         { model: Category },
-        { model: ProductImages },
+        { model: ProductImage },
         { model: OrderItem },
         { model: Cart },
       ],

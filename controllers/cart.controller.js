@@ -54,7 +54,12 @@ export const addToCart = async (req, res) => {
 export const fetchCartItems = async (req, res) => {
   try {
     const user_id = req.params.user_id;
-
+    if (!user_id) {
+      return res.status(400).json({
+        message: "User ID is required",
+        status: false,
+      });
+    }
     const cartItems = await Cart.findAll({
       where: { user_id },
       include: [{ model: Product }],
@@ -69,6 +74,7 @@ export const fetchCartItems = async (req, res) => {
     res.status(400).json({
       message: "Failed to fetch cart items",
       status: false,
+      data: error.message,
     });
   }
 };

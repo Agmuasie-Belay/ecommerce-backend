@@ -93,43 +93,43 @@ The backend implements the following tables:
 ## Project Structure
 
 backend/
-│
-├── models/ # Sequelize models
-├── migrations/ # Database migration files
-├── controllers/ # API logic for CRUD operations
-├── routes/ # API routes
-├── config/ # Database configuration
-├── app.js 
-├── package.json 
-└── README.md 
+│\
+├── models/ # Sequelize models\
+├── migrations/ # Database migration files\
+├── controllers/ # API logic for CRUD operations\
+├── routes/ # API routes\
+├── config/ # Database configuration\
+├── app.js \
+├── package.json \
+└── README.md \
 
 ## API Endpoints
 ### Users
-POST /users – Create a new user
-GET /users – Fetch all users
-PUT /users/:id – Update a user
-DELETE /users/:id – Delete a user
+- POST /users – Create a new user
+- GET /users – Fetch all users
+- PUT /users/:id – Update a user
+- DELETE /users/:id – Delete a user
 
 ### Products
-POST /products – Create a new product
-GET /products – Fetch all products
-PUT /products/:id – Update a product
-DELETE /products/:id – Delete a product
+- POST /products – Create a new product
+- GET /products – Fetch all products
+- PUT /products/:id – Update a product
+- DELETE /products/:id – Delete a product
 
 ### Orders
-POST /orders – Create a new order
-GET /orders – Fetch all orders
-PUT /orders/:id – Update an order
-DELETE /orders/:id – Delete an order
+- POST /orders – Create a new order
+- GET /orders – Fetch all orders
+- PUT /orders/:id – Update an order
+- DELETE /orders/:id – Delete an order
 
 ### Cart
-POST /cart-item – Add a product to cart
-GET /cart-item/:user_id – Fetch user cart items
-PUT /cart-item/:id – Update cart item quantity
-DELETE /cart-item/:id – Remove item from cart
+- POST /cart-item – Add a product to cart
+- GET /cart-item/:user_id – Fetch user cart items
+- PUT /cart-item/:id – Update cart item quantity
+- DELETE /cart-item/:id – Remove item from cart
 
 ## Features
-Full CRUD functionality for Users, Products, Orders, Cart
-Sequelize models and migrations with proper foreign key relationships
-REST API endpoints with validation and error handling
-Ready for integration with a frontend application
+- Full CRUD functionality for Users, Products, Orders, Cart
+- Sequelize models and migrations with proper foreign key relationships
+- REST API endpoints with validation and error handling
+- Ready for integration with a frontend application
