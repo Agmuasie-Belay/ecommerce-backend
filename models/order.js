@@ -3,7 +3,12 @@ export default function (sequelize) {
   const Order = sequelize.define(
     "Order",
     {
-      user_id: {allowNull: false, type: DataTypes.INTEGER },
+      user_id: { allowNull: false, type: DataTypes.INTEGER },
+            status: {
+        type: DataTypes.ENUM("pending", "shipped", "delivered"),
+        defaultValue: "pending",
+      },
+
     },
     {
       timestamps: true,

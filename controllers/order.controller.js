@@ -1,42 +1,37 @@
 import models from "../models/index.js";
+import { sequelize } from "../models/index.js"; // make sure you export sequelize instance
 
 const { Order, User, OrderItem, Product } = models;
 
 export const createOrder = async (req, res) => {
+  const t = await sequelize.transaction(); 
   try {
-    const { user_id, total_price, items } = req.body; 
-
-    if (!user_id || !total_price || !items || !Array.isArray(items) || items.length === 0) {
+const { user_id } = req.body;
+    if (!user_id ){
       return res.status(400).json({
-        message: "Please provide all required fields and at least one order item",
+        message: "User ID is required",
         status: false,
       });
     }
 
-    const user = await User.findByPk(user_id);
+    const user = await User.findByPk(user_id, { transaction: t });
     if (!user) {
+      await t.rollback();
       return res.status(404).json({ message: "User not found", status: false });
     }
-
-    const newOrder = await Order.create({ user_id, total_price });
-
-    const orderItems = await Promise.all(
-      items.map(item =>
-        OrderItem.create({
-          order_id: newOrder.id,
-          product_id: item.product_id,
-          quantity: item.quantity,
-          price: item.price,
-        })
-      )
+    
+    const newOrder = await Order.create(
+      { user_id,  }, 
+      { transaction: t }
     );
 
     res.status(201).json({
       message: "Order created successfully",
       status: true,
-      data: { order: newOrder, items: orderItems },
+      data: { order: newOrder },
     });
   } catch (error) {
+    await t.rollback(); 
     res.status(400).json({
       message: "Failed to create order",
       status: false,
